@@ -1,0 +1,15 @@
+[tools]
+node = "24"
+"npm:pnpm" = "12.9.0"
+
+[tasks.install]
+run = "pnpm install"
+
+[tasks.build]
+run = "pnpm exec tsc -p tsconfig.json"
+
+[tasks.typecheck]
+run = "pnpm exec tsc -p tsconfig.json --noEmit"
+
+[tasks.test]
+run = "pnpm exec vitest run"

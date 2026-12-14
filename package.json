@@ -1,0 +1,21 @@
+{
+  "name": "simlock-x86sim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Simlock driver module that serves x86sim iOS simulators on Linux.",
+  "type": "module",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "simlock": "0.11.0",
+    "ws": "8.18.2"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/ws": "8.18.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
