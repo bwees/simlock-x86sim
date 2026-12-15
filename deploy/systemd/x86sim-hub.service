@@ -1,0 +1,11 @@
+[Unit]
+Description=x86sim hub (video for the Simlock x86sim driver)
+After=network-online.target
+
+[Service]
+ExecStart=%h/.local/share/x86sim/x86sim.AppImage serve run --listen 127.0.0.1:7380
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

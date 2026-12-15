@@ -1,0 +1,16 @@
+[Unit]
+Description=Simlock worker with the x86sim driver
+After=simlock-gateway.service x86sim-hub.service
+Wants=simlock-gateway.service x86sim-hub.service
+
+[Service]
+WorkingDirectory=%h/simlock-x86sim/driver
+Environment=SIMLOCK_DRIVERS_MODULE=%h/simlock-x86sim/driver/dist/index.js
+Environment=X86SIM_BINARY=%h/.local/share/x86sim/x86sim.AppImage
+Environment=SIMLOCK_X86SIM_HUB_URL=http://127.0.0.1:7380
+ExecStart=%h/.local/bin/mise exec -- node node_modules/.pnpm/simlock@0.11.0/node_modules/simlock/dist/daemon/main.js
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
