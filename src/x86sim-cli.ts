@@ -6,6 +6,7 @@ const MAX_OUTPUT_BYTES = 64 * 1024 * 1024;
 const DEFAULT_TIMEOUT_MS = 120_000;
 const DEVICE_FOLDER_PREFIX = "device-a64-";
 const SIM_ENV_FILE = "sim.env";
+const DEFAULT_SCREEN_SCALE = 1;
 const IOS_RUNTIME_FOLDER = /^ios-(\d+(?:\.\d+)*)-[^-]+-arm64$/;
 const MODEL_LINE = /^(.+?)\s{2,}(\S+)\s+(\d+)x(\d+)\s+@(\d+)x\s*$/;
 
@@ -35,6 +36,7 @@ export interface X86simScreen {
   readonly udid: string;
   readonly width: number;
   readonly height: number;
+  readonly scale: number;
 }
 
 export class X86simCommandError extends Error {
@@ -154,10 +156,11 @@ export class X86simCli {
     const udid = values.get("SIMULATOR_UDID");
     const width = Number(values.get("SIMULATOR_MAINSCREEN_WIDTH"));
     const height = Number(values.get("SIMULATOR_MAINSCREEN_HEIGHT"));
+    const scale = Number(values.get("SIMULATOR_MAINSCREEN_SCALE") ?? DEFAULT_SCREEN_SCALE);
     if (udid === undefined || !(width > 0) || !(height > 0)) {
       throw new Error(`The ${SIM_ENV_FILE} of x86sim device ${name} has no UDID or screen size`);
     }
-    return { height, udid, width };
+    return { height, scale: scale > 0 ? scale : DEFAULT_SCREEN_SCALE, udid, width };
   }
 
   devicePath(name: string): string {

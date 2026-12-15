@@ -1,0 +1,10 @@
+{
+  "name": "agent-device",
+  "version": "0.22.0-x86sim.1",
+  "private": true,
+  "description": "An agent-device daemon stand-in that drives x86sim iOS simulators for a Simlock worker.",
+  "type": "module",
+  "bin": {
+    "agent-device": "bin/agent-device.mjs"
+  }
+}
